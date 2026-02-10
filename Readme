@@ -1,0 +1,128 @@
+# Retrieval-Augmented Generation (RAG) Application
+
+## Overview
+
+This project implements a Retrieval-Augmented Generation (RAG) system that enables users to ask questions over PDF documents and receive accurate, context-aware answers. The system combines semantic retrieval from a vector database with large language model (LLM) generation, reducing hallucinations and improving factual correctness.
+
+## Problem Statement
+
+Large Language Models have limited knowledge of private or domain-specific data and may produce incorrect answers when information is missing. This project addresses the problem by retrieving relevant document context before generating responses.
+
+## Solution Approach
+
+The application uses a RAG pipeline where:
+
+1. Documents are ingested and processed into smaller chunks
+2. Each chunk is converted into vector embeddings
+3. Embeddings are stored in a vector database
+4. User queries are semantically matched against stored vectors
+5. Retrieved context is passed to an LLM to generate grounded answers
+
+## Architecture
+
+| Component              | Description                                      |
+|------------------------|--------------------------------------------------|
+| Document Loader        | Loads and extracts text from PDF files           |
+| Text Splitter          | Splits documents into overlapping chunks         |
+| Embedding Generator    | Converts text chunks into dense vectors          |
+| Vector Store           | Stores embeddings for similarity search          |
+| Retriever              | Retrieves relevant chunks using MMR strategy     |
+| LLM                    | Generates final answers using retrieved context  |
+
+## Tech Stack
+
+| Category             | Technology                    |
+|----------------------|-------------------------------|
+| Programming Language | Python                        |
+| Framework            | LangChain                     |
+| LLM                  | OpenAI                        |
+| Embeddings           | HuggingFace (MiniLM)          |
+| Vector Database      | ChromaDB                      |
+| Data Source          | PDF Documents                 |
+
+## Project Structure
+
+```
+rag-application/
+├── config.py
+├── document_loader.py
+├── text_splitter.py
+├── embeddings.py
+├── vector_store.py
+├── retriever.py
+├── llm.py
+├── rag_chain.py
+├── main.py
+└── README.md
+```
+
+## Setup Instructions
+
+### Prerequisites
+
+- Python 3.9 or higher
+- OpenAI API Key
+
+### Installation
+
+```bash
+pip install langchain chromadb sentence-transformers pypdf openai
+```
+
+### Environment Setup
+
+Set your API key as an environment variable:
+
+**Linux/macOS:**
+```bash
+export OPENAI_API_KEY="your-api-key"
+```
+
+**Windows:**
+```cmd
+setx OPENAI_API_KEY "your-api-key"
+```
+
+## How to Run
+
+1. Place your PDF file in the project directory
+2. Update the PDF path in `main.py`
+3. Run the application:
+   ```bash
+   python main.py
+   ```
+4. Enter questions in the terminal to get answers
+
+## Features
+
+- Supports multiple PDF documents
+- Semantic search using vector similarity
+- MMR-based retrieval to reduce redundancy
+- Source document tracking
+- Persistent vector storage
+- Modular and scalable design
+
+## Use Cases
+
+- Document-based question answering
+- Internal company knowledge assistant
+- Academic research support
+- Interview preparation tool
+
+## Limitations
+
+- Depends on the quality of document text extraction
+- Requires API access to an LLM
+- Large PDFs may increase indexing time
+
+## Future Enhancements
+
+- REST API using FastAPI
+- Web-based chat interface
+- Chat history and memory
+- Metadata-based filtering
+- Support for additional data sources
+
+## Conclusion
+
+This RAG application demonstrates a practical and scalable approach to combining retrieval and generation for accurate document-based question answering. It is suitable for real-world enterprise and research use cases.
